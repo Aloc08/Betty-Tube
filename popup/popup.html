@@ -1,84 +1,62 @@
-<!--****************************************************************************
- *  ▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄
- *                                                                      
- *  Betty Tube                                                
- *  Personalize YouTube's UI with personalized CSS/JS styles                                 
- *                           
- *  Script:          popup.html                  
- *  Version:         B.1.0                                                    
- *  Data:            2026/01/13                                                
- *  Author:          Alessio Occulto (Aloc08)                                           
- *  
- * ----------------------------------------------------------------------------
- *  DESCRIPTION:
- *  N/A
- *
- * ----------------------------------------------------------------------------
- *  SOFTWARE:
- *  - Language:       HTML
- *  - APIs / Libs:    N/A
- *
- * ----------------------------------------------------------------------------
- *  CREDITS:
- *  Alessio Occulto
- *  ______________________________________
- *  Contacts: 
- *    -E-Mail: alessio.occulto.dev@gmail.com
- *
- * ----------------------------------------------------------------------------
- *  NOTES:
- *  - GitHub: https://github.com/Aloc08/Betty-Tube
- *  - Tested on: Chromium and forks
- *  - To be associated with popup.css, popup.js 
- *
- *  ▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄▀▄
- ******************************************************************************-->
-
-<!DOCTYPE html>
-<html>
-
-<head>
-  <title>Betty Tube</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-
-<body>
-  <button id="theme-toggle" title="Switch Theme">
-    <img src="../assets/icons/half-moon.svg" alt="Toggle Theme" />
-  </button>
-  
-  <h2 class="title">
-    
-    <div class="title-logo logo">
-      <div class="stars">
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-      </div>
-      <div class="play"></div>
-    </div>
-
-    <span class="title-text">Betty Tube</span>
-  </h2>
-
-  <p class="subtitle">Youtube Interface Enhancer</p>
-
-  <p class="subtitle">Select which styles to apply</p>
-
-  <div id="style-list"></div>
-
-  <div class="conflict-note">*Apply one at a time - can cause conflict issues</div>
-
-  <p class="version">
-    Version: <span id="version">loading...</span> &nbsp;|&nbsp;
-    <a href="https://github.com/Aloc08/Better-YT-Videoplayer/releases" target="_blank" rel="noopener noreferrer">
-      Check updates on GitHub
-    </a>
-  </p>
-
-</body>
-
-<script src="popup.js"></script>
-
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>Betty-Tube</title>
+        <link href="../core/ui.css" rel="stylesheet">
+        <link href="popup.css" rel="stylesheet">
+        <script defer="" src="../core/settings.js"></script>
+        <script defer="" src="../core/ui.js"></script>
+        <script defer="" src="popup.js"></script>
+    </head>
+    <body class="popup">
+        <header class="top">
+            <div class="brand">
+                <img alt="" src="../assets/icons/bt_logo.png">
+                <strong>Betty<span>Tube</span></strong>
+            </div>
+            <select aria-label="Interface appearance" class="appearance" disabled="" id="ui" title="Popup and editor appearance">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="system">System</option>
+                <option value="theme">YouTube theme</option>
+            </select>
+        </header>
+        <main>
+            <section class="overview panel">
+                <div class="overview-row">
+                    <div>
+                        <h1>Customizations</h1>
+                        <p id="status">Loading…</p>
+                    </div>
+                    <label class="switch">
+                        <input aria-label="Enable Betty-Tube" disabled="" id="enabled" type="checkbox">
+                        <span></span>
+                    </label>
+                </div>
+                <div class="theme-line">
+                    <label for="theme">Theme</label>
+                    <select disabled="" id="theme">
+                        <option>Loading…</option>
+                    </select>
+                    <button class="button primary" id="studio">Editor</button>
+                </div>
+            </section>
+            <div class="search-row">
+                <input aria-label="Search features" id="search" placeholder="Search features" type="search">
+                <label class="active-filter"><input id="active-only" type="checkbox"/> Active</label>
+            </div>
+            <nav aria-label="Categories" class="tabs" id="filters"></nav>
+            <div id="features"></div>
+            <p hidden="" id="empty">No features found.</p>
+        </main>
+        <footer>
+            <div><span id="save" role="status">Local settings</span><span id="count"></span></div>
+            <span>
+                v2.0.0 ·
+                <button class="link" id="reset">Reset</button>
+            </span>
+        </footer>
+    </body>
 </html>
-

@@ -1,0 +1,398 @@
+html[data-bt-theme],
+html[data-bt-theme] ytd-app {
+    --yt-spec-base-background: var(--bt-background) !important;
+    --yt-spec-raised-background: var(--bt-surface) !important;
+    --yt-spec-menu-background: var(--bt-surface) !important;
+    --yt-spec-brand-background-primary: var(--bt-background) !important;
+    --yt-spec-brand-background-solid: var(--bt-background) !important;
+    --yt-spec-general-background-a: var(--bt-background) !important;
+    --yt-spec-general-background-b: var(--bt-surface) !important;
+    --yt-spec-general-background-c: var(--bt-surface) !important;
+    --yt-spec-text-primary: var(--bt-text) !important;
+    --yt-spec-text-secondary: var(--bt-muted) !important;
+    --yt-spec-text-disabled: var(--bt-muted) !important;
+    --yt-spec-icon-active-other: var(--bt-text) !important;
+    --yt-spec-icon-inactive: var(--bt-muted) !important;
+    --yt-spec-icon-disabled: var(--bt-muted) !important;
+    --yt-spec-10-percent-layer: var(--bt-border) !important;
+    --yt-spec-badge-chip-background: var(--bt-surface) !important;
+    --yt-spec-additive-background: var(--bt-surface) !important;
+    --yt-spec-outline: var(--bt-border) !important;
+    --yt-spec-call-to-action: var(--bt-accent) !important;
+    --yt-spec-themed-blue: var(--bt-accent) !important;
+    --yt-spec-brand-button-background: var(--bt-accent) !important;
+    --yt-spec-static-brand-red: var(--bt-accent) !important;
+    --yt-spec-brand-icon-active: var(--bt-accent) !important;
+    --yt-spec-touch-response: var(--bt-border) !important;
+    background-color: var(--bt-background) !important;
+    color: var(--bt-text) !important;
+}
+
+html[data-bt-theme] :is(#masthead-container,ytd-masthead,#guide-content,ytd-mini-guide-renderer,ytd-browse,ytd-search,ytd-watch-flexy,ytd-page-manager,ytd-feed-filter-chip-bar-renderer) {
+    background-color: var(--bt-background) !important;
+    color: var(--bt-text) !important;
+}
+
+html[data-bt-theme] :is(ytd-popup-container tp-yt-paper-dialog,ytd-menu-popup-renderer,tp-yt-paper-listbox,#description.ytd-watch-metadata,yt-chip-cloud-chip-renderer:not([selected])) {
+    background-color: var(--bt-surface) !important;
+    color: var(--bt-text) !important;
+    border-color: var(--bt-border) !important;
+}
+
+html[data-bt-theme] :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model-wiz__content-image, #description.ytd-watch-metadata, .yt-spec-button-shape-next,yt-chip-cloud-chip-renderer) {
+    border-radius: var(--bt-radius) !important;
+}
+
+html[data-bt-theme] :is(#video-title,#video-title-link,yt-formatted-string,yt-lockup-view-model h3,yt-lockup-view-model a, ytd-watch-metadata h1) {
+    font-family: var(--bt-font) !important;
+}
+
+html[data-bt-theme] :is(.ytp-play-progress,.ytp-scrubber-button) {
+    background: var(--bt-accent) !important;
+}
+
+html[data-bt-theme] :is(yt-chip-cloud-chip-renderer[selected], ytd-subscribe-button-renderer button.yt-spec-button-shape-next--filled) {
+    background: var(--bt-accent) !important;
+    color: var(--bt-accent-text) !important;
+}
+
+/* Watch layouts */
+
+ytd-watch-flexy[data-bt-layout="style1"] #columns {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1600px !important;
+    margin-inline: auto !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #columns > #primary {
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-inline: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner > * {
+    flex-shrink: 0 !important;
+    order: 0 !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #columns > #secondary {
+    display: grid !important;
+    grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+    align-items: start;
+    gap: 24px;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 24px 0 0 !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary > #secondary-inner {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary > #comments {
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"][data-bt-watch~="hideComments"] #columns > #secondary {
+    grid-template-columns: 1fr;
+}
+
+ytd-watch-flexy:is([data-bt-layout="style4"],[data-bt-layout="style5"]) #columns {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+}
+
+ytd-watch-flexy:is([data-bt-layout="style4"],[data-bt-layout="style5"]) #columns > #secondary {
+    order: -1 !important;
+    margin-inline: 0 24px !important;
+    padding-inline: 0 !important;
+}
+
+ytd-watch-flexy:is([data-bt-layout="style4"],[data-bt-layout="style5"]) #columns > #primary {
+    min-width: 0 !important;
+    margin-inline: 0 !important;
+}
+
+ytd-watch-flexy:is([data-bt-layout="style3"],[data-bt-layout="style4"]) #secondary-inner > #comments {
+    max-height: 70vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-bottom: 24px;
+}
+
+/* Player sizing */
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="style2"] #primary-inner > #player {
+    width: var(--bt-zoom) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+}
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="style2"] #player-container-outer {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="style2"] #player-container-inner {
+    max-width: 100% !important;
+}
+
+/* Focus and feed */
+
+ytd-watch-flexy[data-bt-watch~="focus"] #related,
+ytd-watch-flexy[data-bt-watch~="focus"] ytd-watch-next-secondary-results-renderer {
+    display: none !important;
+}
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="focus"] #columns > #secondary:not(:has(ytd-playlist-panel-renderer,ytd-live-chat-frame)),
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="focus"][data-bt-watch~="hideChat"] #columns > #secondary:not(:has(ytd-playlist-panel-renderer)) {
+    display: none !important;
+}
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="focus"] #columns > #primary {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="hideComments"] #comments,
+ytd-watch-flexy[data-bt-watch~="hideMerch"] :is(ytd-merch-shelf-renderer,ytd-product-list-renderer,ytd-shopping-shelf-renderer),
+ytd-watch-flexy[data-bt-watch~="cleanEnd"] :is(.ytp-ce-element,.ytp-endscreen-content,.ytp-cards-teaser) {
+    display: none !important;
+}
+
+ytd-watch-flexy[data-bt-normal][data-bt-watch~="sticky"] #primary-inner > #player {
+    position: sticky !important;
+    top: 56px;
+    z-index: 10;
+    background: #000;
+}
+
+html[data-bt-features~="style6"] :is(ytd-reel-shelf-renderer,ytd-rich-shelf-renderer[is-shorts],ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),ytd-guide-entry-renderer:has(a[href="/shorts"]),ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),ytd-rich-item-renderer:has(a[href^="/shorts/"]),ytd-video-renderer:has(a[href^="/shorts/"]),ytd-compact-video-renderer:has(a[href^="/shorts/"]),ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2) {
+    display: none !important;
+}
+
+html[data-bt-features~="hideChips"] ytd-browse[page-subtype="home"] :is(#chips-wrapper,ytd-feed-filter-chip-bar-renderer) {
+    display: none !important;
+}
+
+@media (min-width:1100px) {
+    html[data-bt-features~="compact"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+        --ytd-rich-grid-items-per-row: var(--bt-grid) !important;
+        --ytd-rich-grid-posts-per-row: var(--bt-grid) !important;
+    }
+}
+
+/* Animations */
+
+@keyframes bt-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bt-menu {
+    from {
+        opacity: 0;
+        translate: 0 -6px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    html[data-bt-features~="style7"]:not([data-bt-features~="reduceMotion"]) :is(ytd-browse,ytd-search) :is(ytd-thumbnail,yt-thumbnail-view-model) {
+        transition: transform .22s ease;
+    }
+    html[data-bt-features~="style7"]:not([data-bt-features~="reduceMotion"]) :is(ytd-browse,ytd-search) :is(ytd-thumbnail,yt-thumbnail-view-model):hover {
+        transform: scale(1.035);
+        z-index: 1;
+    }
+    html[data-bt-features~="style10"]:not([data-bt-features~="reduceMotion"]) :is(ytd-app button.yt-spec-button-shape-next,ytd-app yt-icon-button:not(.ytp-button)) {
+        transition: transform .18s ease,box-shadow .18s ease;
+    }
+    html[data-bt-features~="style10"]:not([data-bt-features~="reduceMotion"]) :is(ytd-app button.yt-spec-button-shape-next,ytd-app yt-icon-button:not(.ytp-button)):hover {
+        transform: scale(1.025);
+        box-shadow: 0 0 12px color-mix(in srgb,var(--bt-glow) 45%,transparent);
+    }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    html:not([data-bt-features~="reduceMotion"]) ytd-watch-flexy[data-bt-watch~="style8"] ytd-comment-thread-renderer {
+        animation: bt-fade .35s ease both;
+    }
+    html[data-bt-features~="style9"]:not([data-bt-features~="reduceMotion"]) :is(tp-yt-iron-dropdown:not([hidden]),ytd-menu-popup-renderer) {
+        animation: bt-menu .18s ease both;
+    }
+}
+
+ytd-watch-flexy[data-bt-watch~="style12"] :is(#top-level-buttons-computed,#flexible-item-buttons) button {
+    border: 1px solid var(--bt-border,var(--yt-spec-10-percent-layer)) !important;
+    border-radius: var(--bt-radius,14px) !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="style12"] :is(like-button-view-model,#like-button) button[aria-pressed="true"] {
+    background: #216e48 !important;
+    color: #fff !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="style12"] :is(dislike-button-view-model,#dislike-button,#segmented-dislike-button) button[aria-pressed="true"] {
+    background: #993b48 !important;
+    color: #fff !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="style11"] .bt-dislike-count {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-inline-start: 5px;
+    pointer-events: none;
+}
+
+/* Playlist and watch controls */
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner > :is([data-bt-relocated="playlist"], #playlist, ytd-playlist-panel-renderer):not([hidden]) {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    transform: none !important;
+    translate: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    margin: 16px 0 !important;
+    contain: none !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner > :is([data-bt-relocated="playlist"], #playlist) ytd-playlist-panel-renderer:not([hidden]),
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner > ytd-playlist-panel-renderer:not([hidden]) {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    translate: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    contain: none !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner > :is([data-bt-relocated="playlist"], #playlist) ytd-playlist-panel-renderer:not([hidden]) {
+    margin: 0 !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner ytd-playlist-panel-renderer #container.ytd-playlist-panel-renderer {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    transform: none !important;
+    contain: none !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #primary-inner ytd-playlist-panel-renderer #items.ytd-playlist-panel-renderer:not([hidden]) {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    max-height: clamp(180px, 42vh, 480px) !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary > #comments {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary > #secondary-inner {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary:not(:has(> #comments:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"] #secondary:not(:has(> #comments:not([hidden]))) > #secondary-inner,
+ytd-watch-flexy[data-bt-layout="style1"][data-bt-watch~="hideComments"] #secondary > #secondary-inner {
+    grid-column: 1;
+}
+
+ytd-watch-flexy[data-bt-layout="style1"][data-bt-watch~="hideComments"] #columns > #secondary {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="hideChat"] :is(ytd-live-chat-frame, #chat-container, #chat) {
+    display: none !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="hideWatermark"] .ytp-watermark {
+    display: none !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="hideAmbient"] #cinematics {
+    visibility: hidden !important;
+}
+
+ytd-watch-flexy[data-bt-watch~="hidePlayerCards"] :is(.ytp-cards-teaser, .ytp-cards-button) {
+    display: none !important;
+}
+
+html[data-bt-features~="hidePosts"] ytd-browse[page-subtype="home"] :is(ytd-rich-item-renderer:has(ytd-post-renderer, ytd-backstage-post-thread-renderer), ytd-rich-section-renderer:has(ytd-post-renderer, ytd-backstage-post-thread-renderer), ytd-post-renderer, ytd-backstage-post-thread-renderer) {
+    display: none !important;
+}
+
+html[data-bt-features~="hideAvatars"] :is(ytd-browse, ytd-search) :is(ytd-rich-grid-media, ytd-video-renderer, yt-lockup-view-model) :is(#avatar-link, #channel-thumbnail, .yt-lockup-metadata-view-model__avatar) {
+    display: none !important;
+}

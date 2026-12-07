@@ -1,36 +1,42 @@
 {
-  "manifest_version": 3,
-  "name": "Betty-Tube",
-  "version": "1.0.0",
-  "description": "Personalize YouTube's UI with personalized CSS/JS styles",
-  "icons": {
-    "128": "assets/icons/bt_logo.png"
-  },
-  "permissions": ["storage", "scripting", "tabs"],
-  "host_permissions": ["*://*.youtube.com/*"],
-  "action": {
-    "default_popup": "popup/popup.html",
-    "default_icon": "assets/icons/bt_logo.png"
-  },
-  "background": {
-    "service_worker": "/background.js"
-  },
-  "web_accessible_resources": [
-  {
-    "resources": [
-      "assets/styles/**",
-      "bootstrap.js"
+    "manifest_version": 3,
+    "name": "Betty-Tube",
+    "version": "2.0.0",
+    "description": "Customize YouTube with layouts, animations, themes and a visual theme editor.",
+    "icons": {
+        "128": "assets/icons/bt_logo.png"
+    },
+    "permissions": [
+        "storage"
     ],
-    "matches": ["*://*.youtube.com/*"]
-  },
-  {
-    "resources": [
-      "assets/icons/bytvp_logo.png",
-      "assets/images/**"
+    "host_permissions": [
+        "https://returnyoutubedislikeapi.com/*"
     ],
-    "matches": ["<all_urls>"]
-  }
-]
-
-
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": "assets/icons/bt_logo.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "options_ui": {
+        "page": "studio/index.html",
+        "open_in_tab": true
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.youtube.com/*",
+                "https://youtube.com/*"
+            ],
+            "js": [
+                "core/settings.js",
+                "content/engine.js"
+            ],
+            "css": [
+                "content/youtube.css"
+            ],
+            "run_at": "document_start"
+        }
+    ]
 }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width,initial-scale=1" name="viewport">
+        <title>Betty-Tube · Theme Studio</title>
+        <link href="../core/ui.css" rel="stylesheet">
+        <link href="studio.css" rel="stylesheet">
+        <script defer="" src="../core/settings.js"></script>
+        <script defer="" src="../core/ui.js"></script>
+        <script defer="" src="studio.js"></script>
+    </head>
+    <body>
+        <header class="top">
+            <div class="brand">
+                <img alt="" src="../assets/icons/bt_logo.png">
+                <div><strong>Betty<span>Tube</span></strong></div>
+            </div>
+            <div class="header-actions">
+                <a class="youtube-link" href="https://www.youtube.com/" rel="noopener" target="_blank">Open YouTube ↗</a>
+                <select aria-label="Interface appearance" class="appearance" disabled="" id="ui" title="Popup and editor appearance">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="system">System</option>
+                    <option value="theme">YouTube theme</option>
+                </select>
+            </div>
+        </header>
+        <main>
+            <div class="intro">
+                <div>
+                    <h1>Theme Studio</h1>
+                    <p>Customize the colors and style of YouTube.</p>
+                </div>
+                <div class="active-theme">
+                    <span>Active theme</span>
+                    <strong id="active-name">Loading…</strong>
+                    <button class="link" id="native">Restore original theme</button>
+                </div>
+            </div>
+            <div class="workspace">
+                <aside class="library panel">
+                    <div class="panel-head">
+                        <h2>Library</h2>
+                        <button class="button primary" id="new">New</button>
+                    </div>
+                    <p class="muted">Choose a starting theme.</p>
+                    <h3>Preset</h3>
+                    <div class="theme-list" id="presets"></div>
+                    <h3>Custom themes</h3>
+                    <div class="theme-list" id="custom"></div>
+                    <div class="library-bottom">
+                        <button class="button" id="import">Import JSON</button>
+                        <input accept=".json,application/json" hidden="" id="file" type="file">
+                    </div>
+                </aside>
+                <section class="editor panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="editor-title">Edit theme</h2>
+                        </div>
+                        <span class="draft" id="draft">Draft</span>
+                    </div>
+                    <label class="field">Theme name<input id="name" maxlength="60" placeholder="My theme" type="text"/></label>
+                    <h3>Colors</h3>
+                    <div class="colors" id="colors"></div>
+                    <h3>Style</h3>
+                    <label class="field">Corner radius <output id="radius-value">16 px</output><input id="radius" max="32" min="0" step="1" type="range"/></label>
+                    <label class="field">
+                        Typography
+                        <select id="font">
+                            <option value="system">Modern · system</option>
+                            <option value="native">Original · YouTube</option>
+                            <option value="serif">Editorial · serif</option>
+                            <option value="mono">Technical · monospace</option>
+                        </select>
+                    </label>
+                    <div class="contrast">
+                        <strong>Readability</strong>
+                        <div aria-live="polite" id="contrast"></div>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="button primary" id="save">Save theme</button>
+                        <button class="button" id="apply">Save and apply</button>
+                        <button class="button" id="export">Export JSON</button>
+                        <button class="button" id="duplicate">Duplicate</button>
+                        <button class="button" id="revert">Revert changes</button>
+                        <button class="button danger" hidden="" id="delete">Delete</button>
+                    </div>
+                    <p class="muted" id="message" role="status">Draft changes do not affect YouTube until applied.</p>
+                </section>
+                <section class="preview panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Preview</h2>
+                        </div>
+                        <div class="preview-tabs">
+                            <button aria-pressed="true" id="home">Home</button>
+                            <button aria-pressed="false" id="watch">Video</button>
+                        </div>
+                    </div>
+                    <p class="muted">Local preview, no external content.</p>
+                    <div class="mock" id="mock">
+                        <div class="mock-top"><span class="mock-logo"><i>▶</i> YouTube</span><span class="mock-search">Search <b>⌕</b></span><span class="avatar">B</span></div>
+                        <div class="mock-body">
+                            <div class="mock-side"><span class="selected">⌂ <b>Home</b></span><span>◫ Shorts</span><span>▤ Subscriptions</span><span>◷ History</span></div>
+                            <div class="mock-main">
+                                <div id="mock-home">
+                                    <div class="chips"><span>For you</span><span>Music</span><span>Design</span><span>Live</span></div>
+                                    <div class="mock-grid">
+                                        <div>
+                                            <div class="thumb t1"><i>▶</i><small>12:42</small></div>
+                                            <strong>Spaces to live in</strong>
+                                            <p>Studio Forma · 24K views</p>
+                                        </div>
+                                        <div>
+                                            <div class="thumb t2"><i>▶</i><small>08:16</small></div>
+                                            <strong>A journey through color</strong>
+                                            <p>Color Notes · 18K views</p>
+                                        </div>
+                                        <div>
+                                            <div class="thumb t3"><i>▶</i><small>22:10</small></div>
+                                            <strong>A moment of calm</strong>
+                                            <p>Quiet Hours · 95K views</p>
+                                        </div>
+                                        <div>
+                                            <div class="thumb t4"><i>▶</i><small>15:02</small></div>
+                                            <strong>Ideas for the future</strong>
+                                            <p>Next Lab · 36K views</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div hidden="" id="mock-watch">
+                                    <div class="video">
+                                        <i>▶</i>
+                                        <div class="progress"><span></span></div>
+                                        <small>▶　 3:18 / 12:42　　⚙　□</small>
+                                    </div>
+                                    <h3>Spaces to live in — a fresh perspective</h3>
+                                    <div class="video-actions"><span class="avatar">S</span><b>Studio Forma</b><span class="subscribe">Subscribe</span><span class="mock-button">♡ 1.2K</span></div>
+                                    <div class="description">
+                                        <b>24K views · 2 days ago</b>
+                                        <p>A short break to rediscover the details.</p>
+                                    </div>
+                                    <div class="comment">
+                                        <span class="avatar">A</span>
+                                        <div>
+                                            <b>Anna</b>
+                                            <p>I love this palette!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="preview-note">The actual appearance may vary depending on your version of YouTube.</p>
+                </section>
+            </div>
+        </main>
+        <footer>Betty-Tube · Theme Studio <span>Palettes are stored in your browser.</span></footer>
+    </body>
+</html>
